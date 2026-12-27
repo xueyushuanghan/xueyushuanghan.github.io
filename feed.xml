@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>血雨霜寒</title><link>https://xueyushuanghan.github.io/</link><description>我在武汉大学读机器人工程，关注具身智能。</description><language>zh-CN</language>
+<item><title>同一个目标，机械臂为什么有两种抓法？</title><description>拖动目标，翻转手肘，看看两根连杆能覆盖多大的范围。</description><link>https://xueyushuanghan.github.io/arm.html</link><guid>https://xueyushuanghan.github.io/arm.html</guid><pubDate>Sun, 27 Dec 2026 16:00:00 GMT</pubDate></item>
+<item><title>画面里偏了 40 个像素，夹爪要移多远？</title><description>用针孔相机模型算一算，同样的像素偏差在不同深度下意味着什么。</description><link>https://xueyushuanghan.github.io/camera.html</link><guid>https://xueyushuanghan.github.io/camera.html</guid><pubDate>Sun, 27 Dec 2026 16:00:00 GMT</pubDate></item>
+<item><title>每次都朝目标移动，为什么还会来回摆？</title><description>调一调比例增益，观察误差怎样缩小、振荡，甚至越来越大。</description><link>https://xueyushuanghan.github.io/feedback.html</link><guid>https://xueyushuanghan.github.io/feedback.html</guid><pubDate>Sun, 27 Dec 2026 16:00:00 GMT</pubDate></item>
+</channel></rss>

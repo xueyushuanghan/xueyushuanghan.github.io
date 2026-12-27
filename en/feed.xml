@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Xueyushuanghan</title><link>https://xueyushuanghan.github.io/en/</link><description>I study Robotics Engineering at Wuhan University, with a focus on embodied AI.</description><language>en</language>
+<item><title>One target, two ways to bend an arm</title><description>Drag a target and flip the elbow to explore the limits of a two-link arm.</description><link>https://xueyushuanghan.github.io/en/arm.html</link><guid>https://xueyushuanghan.github.io/en/arm.html</guid><pubDate>Sun, 27 Dec 2026 16:00:00 GMT</pubDate></item>
+<item><title>How far is 40 pixels on the table?</title><description>Keep the pixel offset fixed and change the depth in a pinhole camera model.</description><link>https://xueyushuanghan.github.io/en/camera.html</link><guid>https://xueyushuanghan.github.io/en/camera.html</guid><pubDate>Sun, 27 Dec 2026 16:00:00 GMT</pubDate></item>
+<item><title>Why does the gripper overshoot?</title><description>Change a single gain and watch the error shrink, oscillate or grow.</description><link>https://xueyushuanghan.github.io/en/feedback.html</link><guid>https://xueyushuanghan.github.io/en/feedback.html</guid><pubDate>Sun, 27 Dec 2026 16:00:00 GMT</pubDate></item>
+</channel></rss>

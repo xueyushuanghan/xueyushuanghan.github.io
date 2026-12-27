@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xueyushuanghan.github.io/sitemap.xml

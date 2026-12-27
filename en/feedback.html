@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does the gripper overshoot? · Xueyushuanghan</title>
+<meta name="description" content="Change a single gain and watch the error shrink, oscillate or grow.">
+<link rel="canonical" href="https://xueyushuanghan.github.io/en/feedback.html">
+<link rel="alternate" hreflang="zh-CN" href="https://xueyushuanghan.github.io/feedback.html">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="Xueyushuanghan RSS">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<meta property="og:title" content="Why does the gripper overshoot? · Xueyushuanghan">
+<meta property="og:description" content="Change a single gain and watch the error shrink, oscillate or grow.">
+<meta property="og:image" content="https://xueyushuanghan.github.io/robot.webp">
+<meta property="og:url" content="https://xueyushuanghan.github.io/en/feedback.html">
+<meta property="og:type" content="article">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('blog-color')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../style.css">
+<script defer src="../site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html"><img src="../mark.svg" width="36" height="36" alt=""><span>Xueyushuanghan</span></a>
+<nav aria-label="Primary"><a href="index.html">Home</a><a href="articles.html" aria-current="page">Notes</a><a href="about.html">About</a><span class="sep"></span><a class="lang" lang="zh-CN" href="../feedback.html">中文</a><button id="theme" hidden aria-label="Switch theme"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9.2 9.2 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button></nav></header>
+<main class="post" id="main"><article><div class="post-meta"><a href="articles.html">← All notes</a><time datetime="2026-12-28">December 28, 2026</time><span>Control</span></div>
+ <h1>Why does the gripper overshoot?</h1><div class="copy"><p>Imagine a gripper starting at 0 mm with a target at 10 mm. At each sample it measures the remaining error and moves a fraction of it. If it moves half the remaining distance, its first few positions are 5, 7.5 and 8.75 mm. What happens if we ask it to move by one and a half times the error?</p>
+<h2>Make the next step depend on the current error</h2>
+<p>Call the position x, the target g and the fraction k. In this simplified discrete model, each commanded displacement is applied exactly before the next sample.</p>
+<pre>eₙ = g − xₙ
+xₙ₊₁ = xₙ + k eₙ
+eₙ₊₁ = (1 − k) eₙ</pre>
+<div class="demo calculator" data-gain>
+ <strong>Error over 12 steps (mm)</strong>
+ <svg viewBox="0 0 460 190" role="img" aria-label="Discrete error plot">
+ <g stroke="currentColor" stroke-opacity=".18" fill="none"><path d="M40 20H444M40 95H444M40 170H444"/></g>
+ <g font-size="12" fill="currentColor" font-family="monospace"><text id="high" x="3" y="24">10</text><text x="5" y="99">0</text><text id="low" x="3" y="174">−10</text><text x="39" y="187">0</text><text x="233" y="187">6</text><text x="431" y="187">12</text></g>
+ <polyline id="plot" stroke="var(--green)" stroke-width="2.4" fill="none"/><g id="points" fill="var(--green)"></g></svg>
+ <label for="gain">Step gain k<output id="gainOut">1.5 </output></label><input type="range" id="gain" min="0" max="2.3" step="0.05" value="1.5"><p id="summary" role="status"></p></div>
+<h2>The sign and size tell different stories</h2>
+<p>At k = 1.5, the first move lands at 15 mm, missing by −5 mm. The next lands at 7.5 mm. Each error changes sign while its magnitude halves. The gripper crosses the target again and again and still converges.</p>
+<p>At k = 2, the positions alternate between 0 and 20 mm. At larger values the error grows. Convergence requires |1 − k| &lt; 1, which is equivalent to 0 &lt; k &lt; 2. At k = 1 the model reaches the goal in one step.</p>
+<h2>What the model leaves out</h2>
+<p>The derivation assumes exact measurements and immediate motion. In a velocity controller with a fixed sample time Δt, a simple integrator gives k = Kₚ Δt. Keeping Kₚ fixed while changing Δt changes the fraction applied on each step. Real hardware also has delays, inertia and actuator limits. The interval above only describes this discrete example.</p><h2>Further reading</h2><p><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/">Modern Robotics · Motion Control with Velocity Inputs <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p></div>
+ <a class="next" href="arm.html"><span>Read next</span>One target, two ways to bend an arm <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></article></main>
+<footer><span>© 2026 Xueyushuanghan</span><div><a href="https://github.com/xueyushuanghan">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="feed.xml">RSS</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

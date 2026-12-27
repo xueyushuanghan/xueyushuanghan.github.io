@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One target, two ways to bend an arm · Xueyushuanghan</title>
+<meta name="description" content="Drag a target and flip the elbow to explore the limits of a two-link arm.">
+<link rel="canonical" href="https://xueyushuanghan.github.io/en/arm.html">
+<link rel="alternate" hreflang="zh-CN" href="https://xueyushuanghan.github.io/arm.html">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="Xueyushuanghan RSS">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<meta property="og:title" content="One target, two ways to bend an arm · Xueyushuanghan">
+<meta property="og:description" content="Drag a target and flip the elbow to explore the limits of a two-link arm.">
+<meta property="og:image" content="https://xueyushuanghan.github.io/robot.webp">
+<meta property="og:url" content="https://xueyushuanghan.github.io/en/arm.html">
+<meta property="og:type" content="article">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('blog-color')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../style.css">
+<script defer src="../site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html"><img src="../mark.svg" width="36" height="36" alt=""><span>Xueyushuanghan</span></a>
+<nav aria-label="Primary"><a href="index.html">Home</a><a href="articles.html" aria-current="page">Notes</a><a href="about.html">About</a><span class="sep"></span><a class="lang" lang="zh-CN" href="../arm.html">中文</a><button id="theme" hidden aria-label="Switch theme"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9.2 9.2 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button></nav></header>
+<main class="post" id="main"><article><div class="post-meta"><a href="articles.html">← All notes</a><time datetime="2026-12-28">December 28, 2026</time><span>Kinematics</span></div>
+ <h1>One target, two ways to bend an arm</h1><div class="copy"><p>Put your fingertip on a spot on the table. Can you move your elbow without moving that fingertip? A simple planar robot faces a similar choice. If we only specify where the tip must land, there may be more than one way to arrange the joints.</p>
+<h2>Try both configurations</h2>
+<p>The first link is 16 cm long and the second is 12 cm. The base stays at the origin. Move the orange target, then flip the elbow. The dashed outline shows the other solution.</p>
+<div class="demo arm" data-arm>
+  <div class="board">
+   <svg viewBox="-37 -32 74 64" tabindex="0" role="group" aria-label="Arm workspace. Drag or use arrow keys to move the target.">
+   <defs><pattern id="grid" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width=".16"/></pattern></defs>
+   <rect width="74" height="64" x="-37" y="-32" fill="url(#grid)"/>
+   <path d="M-28 0a28 28 0 1 0 56 0a28 28 0 1 0 -56 0 M-4 0a4 4 0 1 1 8 0a4 4 0 1 1 -8 0" fill="var(--green)" fill-opacity=".065" fill-rule="evenodd" stroke="var(--green)" stroke-width=".18" stroke-dasharray="1 .7"/>
+   <path d="M-35 0H35m-35 30V-30" stroke="currentColor" stroke-opacity=".35" stroke-width=".12"/>
+   <g font-size="2.3" font-family="monospace" fill="currentColor"><text x="33" y="-1">x</text><text x="1" y="-29">y</text><text x="26" y="3">28</text></g>
+   <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+   <path id="other" d="M0 0L4.48 -15.36 16 -12" stroke="var(--green)" stroke-width=".55" stroke-dasharray="1.2 1" opacity=".65"/>
+   <path id="reach" stroke="var(--orange)" stroke-dasharray=".8 .7" stroke-width=".4"/>
+   <path id="links" d="M0 0H16V-12" stroke="var(--ink)" stroke-width="2.55"/>
+   <path id="core" d="M0 0H16V-12" stroke="var(--mint)" stroke-width="1.65"/>
+   </g>
+   <g fill="var(--paper)" stroke="var(--ink)" stroke-width=".5"><circle r="2.2"/><circle r=".9" fill="var(--green)"/><circle id="elbow" cx="16" r="1.9"/><circle id="tip" cx="16" cy="-12" r="1.55"/></g>
+   <g id="target" transform="translate(16 -12)" stroke="var(--orange)"><circle r="2.55" stroke-width=".37" fill="none"/><circle r="1.22" fill="var(--orange)" stroke="var(--paper)" stroke-width=".28"/></g>
+   </svg>
+  </div>
+  <div class="tools">
+   <b>Planar arm</b>
+   <p>Drag the orange dot or tap the grid to move the target.</p>
+   <div class="readings"><span>Target <output id="xy">(16, 12) cm</output></span><span>Shoulder <output id="shoulder">0°</output></span><span>Elbow <output id="joint">90°</output></span></div>
+   <p id="status" role="status">Reachable · two poses</p>
+   <div class="actions"><button id="flip">Flip elbow</button><button id="reset">Reset</button></div>
+  </div>
+ </div>
+<h2>Find the elbow with two circles</h2>
+<p>The elbow must be 16 cm from the base and 12 cm from the target. Draw a circle around each point using those radii. Each intersection gives one possible elbow position. At the starting target (16, 12), the elbow can be at (16, 0) or (4.48, 15.36) cm. Both triangles have the same side lengths.</p>
+<p>Let <i>r</i> be the distance from the base to the target. The triangle inequality gives the full range of reachable distances.</p>
+<pre>|16 − 12| ≤ r ≤ 16 + 12
+       4 ≤ r ≤ 28 cm</pre>
+<p>On either boundary, the two circles touch, so the solutions coincide. Inside the central hole, the longer link cannot fold back far enough. Beyond the outer circle, both links together are too short.</p>
+<h2>Turn the triangle into angles</h2>
+<p>Measure the shoulder angle θ₁ from the positive x-axis and the elbow angle θ₂ relative to the first link. Zero elbow angle means a straight arm. The law of cosines gives the two signs for θ₂.</p>
+<pre>c = (x² + y² − 16² − 12²) / (2 × 16 × 12)
+θ₂ = ±acos(c)
+θ₁ = atan2(y, x) − atan2(12 sin θ₂, 16 + 12 cos θ₂)</pre>
+<p>At (16, 12), the first solution gives θ₁ = 0° and θ₂ = 90°. Flip the elbow and the angles become about 73.7° and −90°. The tip stays put, but its approach direction changes. A gripper that has to stay level needs an additional orientation constraint. This demo models position only and ignores joint limits and obstacles.</p><h2>Further reading</h2><p><a href="https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html">Robotic Systems · Inverse Kinematics <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p></div>
+ <a class="next" href="camera.html"><span>Read next</span>How far is 40 pixels on the table? <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></article></main>
+<footer><span>© 2026 Xueyushuanghan</span><div><a href="https://github.com/xueyushuanghan">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="feed.xml">RSS</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

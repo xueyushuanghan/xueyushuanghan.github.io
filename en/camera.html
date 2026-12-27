@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How far is 40 pixels on the table? · Xueyushuanghan</title>
+<meta name="description" content="Keep the pixel offset fixed and change the depth in a pinhole camera model.">
+<link rel="canonical" href="https://xueyushuanghan.github.io/en/camera.html">
+<link rel="alternate" hreflang="zh-CN" href="https://xueyushuanghan.github.io/camera.html">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="Xueyushuanghan RSS">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<meta property="og:title" content="How far is 40 pixels on the table? · Xueyushuanghan">
+<meta property="og:description" content="Keep the pixel offset fixed and change the depth in a pinhole camera model.">
+<meta property="og:image" content="https://xueyushuanghan.github.io/robot.webp">
+<meta property="og:url" content="https://xueyushuanghan.github.io/en/camera.html">
+<meta property="og:type" content="article">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('blog-color')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../style.css">
+<script defer src="../site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html"><img src="../mark.svg" width="36" height="36" alt=""><span>Xueyushuanghan</span></a>
+<nav aria-label="Primary"><a href="index.html">Home</a><a href="articles.html" aria-current="page">Notes</a><a href="about.html">About</a><span class="sep"></span><a class="lang" lang="zh-CN" href="../camera.html">中文</a><button id="theme" hidden aria-label="Switch theme"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9.2 9.2 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button></nav></header>
+<main class="post" id="main"><article><div class="post-meta"><a href="articles.html">← All notes</a><time datetime="2026-12-28">December 28, 2026</time><span>Vision</span></div>
+ <h1>How far is 40 pixels on the table?</h1><div class="copy"><p>A camera points straight down at a block on a table. The center of the block is 40 pixels to the right of the principal point. Would moving the gripper 40 millimeters bring it over the block? That depends on the depth and the camera intrinsics.</p>
+<h2>Start with a similar triangle</h2>
+<p>In the camera frame let X point right and Z point forward along the optical axis. Use an undistorted image. For horizontal focal length fₓ measured in pixels, principal point cₓ and image coordinate u, the pinhole projection gives</p>
+<pre>u = fₓ X / Z + cₓ
+X = (u − cₓ) Z / fₓ</pre>
+<p>For fₓ = 600 px and Z = 450 mm, a displacement of 40 pixels corresponds to 30 mm. Keep the same pixel offset and double the depth. Now the lateral distance is 60 mm.</p>
+<div class="demo calculator" data-camera><strong>Lateral displacement in the camera frame</strong><output id="dist">30 mm</output>
+ <label for="pixel">Pixel offset<output id="pixelOut">40 px</output></label><input type="range" id="pixel" min="-120" max="120" step="1" value="40"><label for="depth">Depth<output id="depthOut">450 mm</output></label><input type="range" id="depth" min="150" max="1200" step="10" value="450"><label for="focal">Focal length<output id="focalOut">600 px</output></label><input type="range" id="focal" min="200" max="1200" step="10" value="600"></div>
+<h2>Why a single pixel leaves a question open</h2>
+<p>A pixel specifies a ray from the camera center. Every point along that ray projects to the same pixel. Knowing the plane of the table can resolve the ambiguity for a point on the table. A block standing above the table needs its own depth.</p>
+<p>For example, if the top surface is 60 mm above a table 450 mm from the camera, the actual depth is 390 mm. The offset is then 26 mm. Using the bare table as the depth reference would introduce a 4 mm error.</p>
+<h2>Which way is right?</h2>
+<p>This is a coordinate in the camera frame. Rotate the camera 180° around its optical axis and image right points the other way in the room. To express a target in the robot base frame, we also need the camera pose relative to the base, plus the gripper reference point. The calculator stops at the camera frame.</p><h2>Further reading</h2><p><a href="https://docs.opencv.org/4.13.0/d9/d0c/group__calib3d.html">OpenCV · Camera Calibration and 3D Reconstruction <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p></div>
+ <a class="next" href="feedback.html"><span>Read next</span>Why does the gripper overshoot? <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></article></main>
+<footer><span>© 2026 Xueyushuanghan</span><div><a href="https://github.com/xueyushuanghan">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="feed.xml">RSS</a><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

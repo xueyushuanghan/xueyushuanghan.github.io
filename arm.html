@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一个目标，机械臂为什么有两种抓法？ · 血雨霜寒</title>
+<meta name="description" content="拖动目标，翻转手肘，看看两根连杆能覆盖多大的范围。">
+<link rel="canonical" href="https://xueyushuanghan.github.io/arm.html">
+<link rel="alternate" hreflang="en" href="https://xueyushuanghan.github.io/en/arm.html">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="血雨霜寒 RSS">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:title" content="同一个目标，机械臂为什么有两种抓法？ · 血雨霜寒">
+<meta property="og:description" content="拖动目标，翻转手肘，看看两根连杆能覆盖多大的范围。">
+<meta property="og:image" content="https://xueyushuanghan.github.io/robot.webp">
+<meta property="og:url" content="https://xueyushuanghan.github.io/arm.html">
+<meta property="og:type" content="article">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('blog-color')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><a class="brand" href="index.html"><img src="mark.svg" width="36" height="36" alt=""><span>血雨霜寒</span></a>
+<nav aria-label="主导航"><a href="index.html">首页</a><a href="articles.html" aria-current="page">文章</a><a href="about.html">关于</a><span class="sep"></span><a class="lang" lang="en" href="en/arm.html">EN</a><button id="theme" hidden aria-label="切换配色"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9.2 9.2 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button></nav></header>
+<main class="post" id="main"><article><div class="post-meta"><a href="articles.html">← 全部文章</a><time datetime="2026-12-28">2026 年 12 月 28 日</time><span>运动学</span></div>
+ <h1>同一个目标，机械臂为什么有两种抓法？</h1><div class="copy"><p>把食指按在桌面上，指尖别动，试着左右挪动手肘。换成一台只能在平面里运动的机械臂，也会遇到类似的选择。只告诉它指尖该落在哪里，往往还不能确定手肘该放在哪里。</p>
+<h2>先试试翻转手肘</h2>
+<p>下面这台机械臂有两根连杆，长度分别是 16 厘米和 12 厘米。底座固定在原点。把橙色目标放到圆环里，点一下「翻转手肘」，虚线画出的就是另一种姿态。</p>
+<div class="demo arm" data-arm>
+  <div class="board">
+   <svg viewBox="-37 -32 74 64" tabindex="0" role="group" aria-label="机械臂工作区，按方向键或拖动来移动目标">
+   <defs><pattern id="grid" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width=".16"/></pattern></defs>
+   <rect width="74" height="64" x="-37" y="-32" fill="url(#grid)"/>
+   <path d="M-28 0a28 28 0 1 0 56 0a28 28 0 1 0 -56 0 M-4 0a4 4 0 1 1 8 0a4 4 0 1 1 -8 0" fill="var(--green)" fill-opacity=".065" fill-rule="evenodd" stroke="var(--green)" stroke-width=".18" stroke-dasharray="1 .7"/>
+   <path d="M-35 0H35m-35 30V-30" stroke="currentColor" stroke-opacity=".35" stroke-width=".12"/>
+   <g font-size="2.3" font-family="monospace" fill="currentColor"><text x="33" y="-1">x</text><text x="1" y="-29">y</text><text x="26" y="3">28</text></g>
+   <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+   <path id="other" d="M0 0L4.48 -15.36 16 -12" stroke="var(--green)" stroke-width=".55" stroke-dasharray="1.2 1" opacity=".65"/>
+   <path id="reach" stroke="var(--orange)" stroke-dasharray=".8 .7" stroke-width=".4"/>
+   <path id="links" d="M0 0H16V-12" stroke="var(--ink)" stroke-width="2.55"/>
+   <path id="core" d="M0 0H16V-12" stroke="var(--mint)" stroke-width="1.65"/>
+   </g>
+   <g fill="var(--paper)" stroke="var(--ink)" stroke-width=".5"><circle r="2.2"/><circle r=".9" fill="var(--green)"/><circle id="elbow" cx="16" r="1.9"/><circle id="tip" cx="16" cy="-12" r="1.55"/></g>
+   <g id="target" transform="translate(16 -12)" stroke="var(--orange)"><circle r="2.55" stroke-width=".37" fill="none"/><circle r="1.22" fill="var(--orange)" stroke="var(--paper)" stroke-width=".28"/></g>
+   </svg>
+  </div>
+  <div class="tools">
+   <b>平面二连杆</b>
+   <p>拖动橙色目标，或点按网格上的任意位置。</p>
+   <div class="readings"><span>目标 <output id="xy">(16, 12) cm</output></span><span>肩关节 <output id="shoulder">0°</output></span><span>肘关节 <output id="joint">90°</output></span></div>
+   <p id="status" role="status">可达 · 两种姿态</p>
+   <div class="actions"><button id="flip">翻转手肘</button><button id="reset">复位</button></div>
+  </div>
+ </div>
+<h2>画两个圆，找到手肘</h2>
+<p>手肘到肩关节的距离是 16 厘米，到目标的距离是 12 厘米。分别以肩关节和目标为圆心，按对应的长度画圆。两个圆的交点，就是手肘可以放的位置。</p>
+<p>拿初始目标 (16, 12) 来说，手肘可以放在 (16, 0)，也可以放在 (4.48, 15.36)，单位都是厘米。两条路线围成的三角形，三条边一样长，朝向却不同。</p>
+<p>如果用 <i>r</i> 表示底座到目标的距离，根据三角形两边之和与两边之差，就能算出机械臂够得着的范围。</p>
+<pre>|16 − 12| ≤ r ≤ 16 + 12
+       4 ≤ r ≤ 28 厘米</pre>
+<p>把目标拖到圆环的边界，两个圆恰好相切，两种姿态合成一种。再往外，两根连杆全部伸直也够不到。往里进入中央的小圆，短杆完全折回来，仍然抵消不了长杆多出来的 4 厘米。</p>
+<h2>把三角形换成关节角</h2>
+<p>从水平向右开始量肩关节角 θ₁，从第一根杆的方向开始量肘关节角 θ₂。机械臂伸直时，θ₂ 等于零。用余弦定理先求出 θ₂ 的大小，正负号分别对应两种弯曲方向。</p>
+<pre>c = (x² + y² − 16² − 12²) / (2 × 16 × 12)
+θ₂ = ±acos(c)
+θ₁ = atan2(y, x) − atan2(12 sin θ₂, 16 + 12 cos θ₂)</pre>
+<p>初始目标对应的一组角度是 0° 和 90°。翻转后，角度变成约 73.7° 和 −90°。仔细看第二根连杆，两次到达目标的方向不同。如果夹爪还得保持水平，就要再加一个姿态约束。这里先只考虑末端位置，暂时忽略关节限位和障碍物。</p><h2>延伸阅读</h2><p><a href="https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html">Robotic Systems · Inverse Kinematics <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p></div>
+ <a class="next" href="camera.html"><span>接着读</span>画面里偏了 40 个像素，夹爪要移多远？ <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></article></main>
+<footer><span>© 2026 血雨霜寒</span><div><a href="https://github.com/xueyushuanghan">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="feed.xml">RSS</a><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

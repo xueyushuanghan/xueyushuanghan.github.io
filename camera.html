@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画面里偏了 40 个像素，夹爪要移多远？ · 血雨霜寒</title>
+<meta name="description" content="用针孔相机模型算一算，同样的像素偏差在不同深度下意味着什么。">
+<link rel="canonical" href="https://xueyushuanghan.github.io/camera.html">
+<link rel="alternate" hreflang="en" href="https://xueyushuanghan.github.io/en/camera.html">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="血雨霜寒 RSS">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:title" content="画面里偏了 40 个像素，夹爪要移多远？ · 血雨霜寒">
+<meta property="og:description" content="用针孔相机模型算一算，同样的像素偏差在不同深度下意味着什么。">
+<meta property="og:image" content="https://xueyushuanghan.github.io/robot.webp">
+<meta property="og:url" content="https://xueyushuanghan.github.io/camera.html">
+<meta property="og:type" content="article">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('blog-color')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><a class="brand" href="index.html"><img src="mark.svg" width="36" height="36" alt=""><span>血雨霜寒</span></a>
+<nav aria-label="主导航"><a href="index.html">首页</a><a href="articles.html" aria-current="page">文章</a><a href="about.html">关于</a><span class="sep"></span><a class="lang" lang="en" href="en/camera.html">EN</a><button id="theme" hidden aria-label="切换配色"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9.2 9.2 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button></nav></header>
+<main class="post" id="main"><article><div class="post-meta"><a href="articles.html">← 全部文章</a><time datetime="2026-12-28">2026 年 12 月 28 日</time><span>机器视觉</span></div>
+ <h1>画面里偏了 40 个像素，夹爪要移多远？</h1><div class="copy"><p>相机垂直向下看着桌上的方块。方块中心在图像主点右边 40 个像素。让夹爪往右挪 40 毫米，能对准方块吗？这要看相机离方块有多远，还要看相机的内参。</p>
+<h2>从相似三角形开始</h2>
+<p>把相机光心当作原点，X 轴朝右，Z 轴沿着光轴朝前。先用一张已经校正畸变的图像。记横向像素坐标为 u，主点横坐标为 cₓ，以像素为单位的横向焦距为 fₓ。针孔相机的投影关系可以写成下面两行。</p>
+<pre>u = fₓ X / Z + cₓ
+X = (u − cₓ) Z / fₓ</pre>
+<p>假设 fₓ 是 600 像素，物体深度 Z 是 450 毫米。把 40 代入，横向偏移就是 30 毫米。保持图像里的偏差不变，把深度加倍，偏移就成了 60 毫米。</p>
+<div class="demo calculator" data-camera><strong>相机坐标系中的横向偏移</strong><output id="dist">30 mm</output>
+ <label for="pixel">像素偏差<output id="pixelOut">40 px</output></label><input type="range" id="pixel" min="-120" max="120" step="1" value="40"><label for="depth">物体深度<output id="depthOut">450 mm</output></label><input type="range" id="depth" min="150" max="1200" step="10" value="450"><label for="focal">横向焦距<output id="focalOut">600 px</output></label><input type="range" id="focal" min="200" max="1200" step="10" value="600"></div>
+<h2>一个像素还缺什么信息？</h2>
+<p>从光心穿过这个像素画一条射线，射线上的点都能投影到同一个像素。已知桌面的位置，就能算出这条射线落在桌上的哪个点。可方块有高度，如果识别的是它的顶面，还得再算一次。</p>
+<p>例如相机到桌面是 450 毫米，方块高 60 毫米。顶面的实际深度只有 390 毫米。把滑块调到这个位置，横向偏移就变成了 26 毫米。直接拿桌面深度来算，光这一步就会多算 4 毫米。</p>
+<h2>相机的右边，是谁的右边？</h2>
+<p>把相机绕光轴转 180°，图像里的右边在房间里就换了方向。上面的结果仍然在相机坐标系里。要变成机械臂能用的目标，还需要知道相机相对底座的位置和朝向，以及夹爪用哪个点来对准方块。这个小计算器只计算到相机坐标系为止。</p><h2>延伸阅读</h2><p><a href="https://docs.opencv.org/4.13.0/d9/d0c/group__calib3d.html">OpenCV · Camera Calibration and 3D Reconstruction <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p></div>
+ <a class="next" href="feedback.html"><span>接着读</span>每次都朝目标移动，为什么还会来回摆？ <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></article></main>
+<footer><span>© 2026 血雨霜寒</span><div><a href="https://github.com/xueyushuanghan">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="feed.xml">RSS</a><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

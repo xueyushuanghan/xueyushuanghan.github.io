@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每次都朝目标移动，为什么还会来回摆？ · 血雨霜寒</title>
+<meta name="description" content="调一调比例增益，观察误差怎样缩小、振荡，甚至越来越大。">
+<link rel="canonical" href="https://xueyushuanghan.github.io/feedback.html">
+<link rel="alternate" hreflang="en" href="https://xueyushuanghan.github.io/en/feedback.html">
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="血雨霜寒 RSS">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:title" content="每次都朝目标移动，为什么还会来回摆？ · 血雨霜寒">
+<meta property="og:description" content="调一调比例增益，观察误差怎样缩小、振荡，甚至越来越大。">
+<meta property="og:image" content="https://xueyushuanghan.github.io/robot.webp">
+<meta property="og:url" content="https://xueyushuanghan.github.io/feedback.html">
+<meta property="og:type" content="article">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('blog-color')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><a class="brand" href="index.html"><img src="mark.svg" width="36" height="36" alt=""><span>血雨霜寒</span></a>
+<nav aria-label="主导航"><a href="index.html">首页</a><a href="articles.html" aria-current="page">文章</a><a href="about.html">关于</a><span class="sep"></span><a class="lang" lang="en" href="en/feedback.html">EN</a><button id="theme" hidden aria-label="切换配色"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9.2 9.2 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button></nav></header>
+<main class="post" id="main"><article><div class="post-meta"><a href="articles.html">← 全部文章</a><time datetime="2026-12-28">2026 年 12 月 28 日</time><span>反馈控制</span></div>
+ <h1>每次都朝目标移动，为什么还会来回摆？</h1><div class="copy"><p>假设夹爪从 0 毫米出发，目标在 10 毫米处。每次测一下还差多少，然后走完剩余距离的一半。前三次会落在 5、7.5、8.75 毫米。如果想快一点，每次走剩余距离的 1.5 倍，会发生什么？</p>
+<h2>用这一次的误差决定下一步</h2>
+<p>用 x 表示位置，g 表示目标，k 表示每一步采用的比例。在这个简化的离散模型里，假设每次给出的位移都能在下一次采样之前准确完成。</p>
+<pre>eₙ = g − xₙ
+xₙ₊₁ = xₙ + k eₙ
+eₙ₊₁ = (1 − k) eₙ</pre>
+<div class="demo calculator" data-gain>
+ <strong>前 12 步的误差（毫米）</strong>
+ <svg viewBox="0 0 460 190" role="img" aria-label="离散误差折线图">
+ <g stroke="currentColor" stroke-opacity=".18" fill="none"><path d="M40 20H444M40 95H444M40 170H444"/></g>
+ <g font-size="12" fill="currentColor" font-family="monospace"><text id="high" x="3" y="24">10</text><text x="5" y="99">0</text><text id="low" x="3" y="174">−10</text><text x="39" y="187">0</text><text x="233" y="187">6</text><text x="431" y="187">12</text></g>
+ <polyline id="plot" stroke="var(--green)" stroke-width="2.4" fill="none"/><g id="points" fill="var(--green)"></g></svg>
+ <label for="gain">每步比例 k<output id="gainOut">1.5 </output></label><input type="range" id="gain" min="0" max="2.3" step="0.05" value="1.5"><p id="summary" role="status"></p></div>
+<h2>误差的正负和大小要分开看</h2>
+<p>把 k 调到 1.5。第一步走到 15 毫米，误差变成了 −5 毫米。第二步往回走 7.5 毫米，停在 7.5 毫米处。每走一步，误差就换一次符号，但绝对值会缩小一半。夹爪反复越过目标，仍然在收敛。</p>
+<p>把 k 调到 2，夹爪会在 0 和 20 毫米之间来回摆。再往上调，误差的绝对值反而变大了。从最后一行公式也能看出来，只有 |1 − k| &lt; 1，也就是 0 &lt; k &lt; 2，误差才会趋向零。特别地，k 等于 1 时，一步就到目标。</p>
+<h2>把采样时间放回来</h2>
+<p>这个推导假设测量准确、动作立即完成。如果底层给的是速度指令，采样周期是 Δt，用最简单的积分模型就能得到 k = Kₚ Δt。哪怕速度控制器的比例系数 Kₚ 不动，改变采样周期也会改变每一步走的比例。</p>
+<p>真实机械臂还有延迟、惯性和执行器限幅。上面的收敛区间只适用于这里的离散模型，不能直接套用到实机上。</p><h2>延伸阅读</h2><p><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-1-of-3/">Modern Robotics · Motion Control with Velocity Inputs <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></p></div>
+ <a class="next" href="arm.html"><span>接着读</span>同一个目标，机械臂为什么有两种抓法？ <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></article></main>
+<footer><span>© 2026 血雨霜寒</span><div><a href="https://github.com/xueyushuanghan">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="feed.xml">RSS</a><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>
